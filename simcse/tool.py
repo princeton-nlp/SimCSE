@@ -166,10 +166,10 @@ class SimCSE(object):
             else: 
                 logger.info("Use CPU-version faiss")
 
-            if faiss_fast:            
+            if faiss_fast:
                 index.train(embeddings.astype(np.float32))
+                index.nprobe = min(self.num_cells_in_search, len(sentences_or_file_path))
             index.add(embeddings.astype(np.float32))
-            index.nprobe = min(self.num_cells_in_search, len(sentences_or_file_path))
             self.is_faiss_index = True
         else:
             index = embeddings
